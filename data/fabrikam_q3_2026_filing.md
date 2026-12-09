@@ -1,0 +1,25 @@
+$filingLines = @(
+    "# Fabrikam Industrial Systems (Ticker: FBRK)"
+    "## Q3 2026 Synthetic Earnings Release & Credit Covenant Schedule"
+    "*Disclaimer: Fictional financial disclosure created for architectural demonstration.*"
+    ""
+    "### 1. Income Statement Highlights (Q3 2026 vs. Q3 2025)"
+    "- **Revenue:** `$940.0M` (+3.8% YoY vs. `$905.6M` in Q3 2025)"
+    "- **Gross Profit / Margin:** `$226.5M` / `24.1%` (-190 bps YoY due to specialty titanium-nickel alloy bottlenecks)"
+    "- **Operating Income (EBIT):** `$98.0M` (`10.4%` operating margin)"
+    "- **Depreciation & Amortization:** `$24.0M` (Q3 Adjusted EBITDA: `$122.0M`; Trailing 12-Month EBITDA: `$475.0M`)"
+    "- **FX Translation Loss:** `$31.0M` unhedged JPY/USD supplier payable loss recorded below operating line"
+    ""
+    "### 2. Balance Sheet & Liquidity Snapshot (As of September 30, 2026)"
+    "- **Cash & Short-Term Equivalents:** `$115.0M`"
+    "- **Short-Term Revolving Credit Facility:** `$205.0M` drawn out of `$250.0M` committed limit (`82.0%` utilization, up from `40.0%` in Q2 2026)"
+    "- **Total Senior Secured Debt:** `$1,480.0M` (includes `$190.0M` equipment lease maturities due in Q4 2026)"
+    "- **Net Debt:** `$1,365.0M` (`Total Debt $1,480.0M - Cash $115.0M`)"
+    ""
+    "### 3. Senior Credit Facility Maintenance Covenants (Tested Quarterly)"
+    "- **Maximum Net Leverage Ratio (`Net Debt / TTM EBITDA`):** Must not exceed **`3.00x`** (Step-down to **`2.75x`** effective Q1 2027)"
+    "- **Minimum Liquidity Buffer (`Cash + Undrawn Revolver`):** Must maintain at least **`$175.0M`** at quarter-end"
+    "- **Revolver Clean-Down Trigger:** Utilization above **`80.0%`** requires mandatory CFO liquidity certification within 15 business days"
+)
+
+[System.IO.File]::WriteAllLines("$PWD\data\fabrikam_q3_2026_filing.md", $filingLines)

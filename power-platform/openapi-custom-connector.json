@@ -1,0 +1,265 @@
+﻿{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Foundry Institutional Earnings Risk API",
+    "description": "Enterprise integration bridge connecting Microsoft Foundry's versioned `earnings-risk-analyst` agent with Power Automate, Custom Connectors, and Dataverse.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "Operations"
+        ],
+        "summary": "Health Check",
+        "description": "Liveness probe for Azure Container Apps, App Service, or Power Platform Custom Connectors.",
+        "operationId": "health_check_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health Check Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/analyze-filing": {
+      "post": {
+        "tags": [
+          "Risk Analysis"
+        ],
+        "summary": "Analyze an earnings filing via Microsoft Foundry and return a structured risk report",
+        "description": "Forwards an inbound filing payload to the registered Microsoft Foundry agent and returns\na Pydantic-validated `EarningsRiskReport` ready for Dataverse row creation and Teams alerts.",
+        "operationId": "analyze_filing_api_v1_analyze_filing_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FilingAnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EarningsRiskReport"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EarningsRiskReport": {
+        "properties": {
+          "company_ticker": {
+            "type": "string",
+            "enum": [
+              "FBRK",
+              "CNTS",
+              "NWND"
+            ],
+            "title": "Company Ticker"
+          },
+          "quarter": {
+            "type": "string",
+            "title": "Quarter"
+          },
+          "overall_risk_score": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 1.0,
+            "title": "Overall Risk Score"
+          },
+          "executive_summary": {
+            "type": "string",
+            "title": "Executive Summary"
+          },
+          "top_risks": {
+            "items": {
+              "$ref": "#/components/schemas/RiskFactor"
+            },
+            "type": "array",
+            "title": "Top Risks"
+          },
+          "portfolio_action": {
+            "type": "string",
+            "enum": [
+              "Hold",
+              "Trim_Exposure",
+              "Hedge_FX",
+              "Escalate_Review"
+            ],
+            "title": "Portfolio Action"
+          }
+        },
+        "type": "object",
+        "required": [
+          "company_ticker",
+          "quarter",
+          "overall_risk_score",
+          "executive_summary",
+          "top_risks",
+          "portfolio_action"
+        ],
+        "title": "EarningsRiskReport",
+        "description": "Top-level structured deliverable returned to portfolio managers and risk committees."
+      },
+      "FilingAnalysisRequest": {
+        "properties": {
+          "company_ticker": {
+            "type": "string",
+            "enum": [
+              "FBRK",
+              "CNTS",
+              "NWND"
+            ],
+            "title": "Company Ticker",
+            "description": "Whitelisted demo ticker symbol (FBRK, CNTS, or NWND)."
+          },
+          "quarter": {
+            "type": "string",
+            "title": "Quarter",
+            "description": "Reporting fiscal quarter.",
+            "example": "Q3 2026"
+          },
+          "filing_text": {
+            "type": "string",
+            "minLength": 20,
+            "title": "Filing Text",
+            "description": "Raw earnings release text or extracted SharePoint filing content."
+          }
+        },
+        "type": "object",
+        "required": [
+          "company_ticker",
+          "quarter",
+          "filing_text"
+        ],
+        "title": "FilingAnalysisRequest",
+        "description": "Inbound payload sent by Power Automate or an enterprise document ingestion trigger."
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "RiskFactor": {
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "Liquidity",
+              "Regulatory",
+              "SupplyChain",
+              "FX_Macro",
+              "Governance"
+            ],
+            "title": "Category"
+          },
+          "severity": {
+            "type": "string",
+            "enum": [
+              "Low",
+              "Medium",
+              "High",
+              "Critical"
+            ],
+            "title": "Severity"
+          },
+          "evidence_quote": {
+            "type": "string",
+            "title": "Evidence Quote",
+            "description": "Exact supporting snippet from the filing."
+          },
+          "mitigation_note": {
+            "type": "string",
+            "title": "Mitigation Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "category",
+          "severity",
+          "evidence_quote",
+          "mitigation_note"
+        ],
+        "title": "RiskFactor",
+        "description": "Represents a single discrete, verifiable risk vector extracted from an earnings release."
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

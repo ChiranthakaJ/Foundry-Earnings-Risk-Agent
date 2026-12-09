@@ -1,0 +1,136 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Foundry Institutional Earnings Risk API",
+    "description": "Enterprise integration bridge connecting Microsoft Foundry's versioned earnings-risk-analyst-rag agent with Copilot Studio.",
+    "version": "1.0.0"
+  },
+  "host": "4vl5ds4k-8000.asse.devtunnels.ms",
+  "basePath": "/",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/api/v1/assess-issuer": {
+      "post": {
+        "summary": "Run a RAG-grounded earnings and covenant risk assessment for a whitelisted issuer",
+        "description": "Invokes the RAG-enabled Foundry agent (earnings-risk-analyst-rag) using its indexed earnings releases and credit agreements, returning a structured EarningsRiskReport.",
+        "operationId": "AssessIssuerRisk",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/IssuerAssessmentRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "schema": {
+              "$ref": "#/definitions/EarningsRiskReport"
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "IssuerAssessmentRequest": {
+      "type": "object",
+      "required": [
+        "company_ticker",
+        "user_query"
+      ],
+      "properties": {
+        "company_ticker": {
+          "type": "string",
+          "enum": [
+            "FBRK",
+            "CNTS",
+            "NWND"
+          ],
+          "description": "Whitelisted demo ticker symbol (FBRK, CNTS, or NWND)."
+        },
+        "quarter": {
+          "type": "string",
+          "default": "Q3 2026",
+          "description": "Reporting fiscal quarter."
+        },
+        "user_query": {
+          "type": "string",
+          "description": "Natural-language earnings and credit covenant assessment request."
+        }
+      }
+    },
+    "EarningsRiskReport": {
+      "type": "object",
+      "required": [
+        "company_ticker",
+        "quarter",
+        "overall_risk_score",
+        "executive_summary",
+        "top_risks",
+        "portfolio_action"
+      ],
+      "properties": {
+        "company_ticker": {
+          "type": "string",
+          "description": "Whitelisted issuer ticker symbol."
+        },
+        "quarter": {
+          "type": "string",
+          "description": "Reporting fiscal quarter."
+        },
+        "overall_risk_score": {
+          "type": "integer",
+          "description": "Composite risk score from 1 to 10."
+        },
+        "executive_summary": {
+          "type": "string",
+          "description": "Grounded institutional risk summary."
+        },
+        "top_risks": {
+          "type": "array",
+          "description": "Discrete risk factors extracted from filings and credit covenants.",
+          "items": {
+            "$ref": "#/definitions/RiskFactor"
+          }
+        },
+        "portfolio_action": {
+          "type": "string",
+          "description": "Recommended portfolio action (Hold, Trim_Exposure, Hedge_FX, Escalate_Review)."
+        }
+      }
+    },
+    "RiskFactor": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "description": "Risk category."
+        },
+        "severity": {
+          "type": "string",
+          "description": "Risk severity level."
+        },
+        "evidence_quote": {
+          "type": "string",
+          "description": "Exact supporting snippet from the filing."
+        },
+        "mitigation_note": {
+          "type": "string",
+          "description": "Recommended mitigation action."
+        }
+      }
+    }
+  }
+}

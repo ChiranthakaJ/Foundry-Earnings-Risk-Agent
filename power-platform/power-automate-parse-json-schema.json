@@ -1,0 +1,100 @@
+﻿{
+  "$defs": {
+    "RiskFactor": {
+      "description": "Represents a single discrete, verifiable risk vector extracted from an earnings release.",
+      "properties": {
+        "category": {
+          "enum": [
+            "Liquidity",
+            "Regulatory",
+            "SupplyChain",
+            "FX_Macro",
+            "Governance"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "severity": {
+          "enum": [
+            "Low",
+            "Medium",
+            "High",
+            "Critical"
+          ],
+          "title": "Severity",
+          "type": "string"
+        },
+        "evidence_quote": {
+          "description": "Exact supporting snippet from the filing.",
+          "title": "Evidence Quote",
+          "type": "string"
+        },
+        "mitigation_note": {
+          "title": "Mitigation Note",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "severity",
+        "evidence_quote",
+        "mitigation_note"
+      ],
+      "title": "RiskFactor",
+      "type": "object"
+    }
+  },
+  "description": "Top-level structured deliverable returned to portfolio managers and risk committees.",
+  "properties": {
+    "company_ticker": {
+      "enum": [
+        "FBRK",
+        "CNTS",
+        "NWND"
+      ],
+      "title": "Company Ticker",
+      "type": "string"
+    },
+    "quarter": {
+      "title": "Quarter",
+      "type": "string"
+    },
+    "overall_risk_score": {
+      "maximum": 10,
+      "minimum": 1,
+      "title": "Overall Risk Score",
+      "type": "integer"
+    },
+    "executive_summary": {
+      "title": "Executive Summary",
+      "type": "string"
+    },
+    "top_risks": {
+      "items": {
+        "$ref": "#/$defs/RiskFactor"
+      },
+      "title": "Top Risks",
+      "type": "array"
+    },
+    "portfolio_action": {
+      "enum": [
+        "Hold",
+        "Trim_Exposure",
+        "Hedge_FX",
+        "Escalate_Review"
+      ],
+      "title": "Portfolio Action",
+      "type": "string"
+    }
+  },
+  "required": [
+    "company_ticker",
+    "quarter",
+    "overall_risk_score",
+    "executive_summary",
+    "top_risks",
+    "portfolio_action"
+  ],
+  "title": "EarningsRiskReport",
+  "type": "object"
+}

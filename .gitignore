@@ -1,0 +1,39 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Virtual Environment
+.venv/
+venv/
+
+# Python Bytecode & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Local Evaluation Outputs & Logs (Tier 3)
+eval_results/
+*.jsonl
+*.log
+
+# VS Code & OS Artifacts
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Python Packaging & Build Artifacts
+*.egg-info/
+dist/
+build/
+.coverage
+coverage.xml
+
+# Local CLI / Dev Tunnel / Temp Files
+.devtunnel/
+tmp/
+*.tmp
+*.bak
+*.orig
