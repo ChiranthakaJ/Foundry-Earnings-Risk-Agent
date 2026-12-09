@@ -9,26 +9,60 @@ This document covers how `src/api_server.py` exposes the Foundry agents over HTT
 ## End-to-End Request & Tunnel Flow
 
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'fontFamily': 'Segoe UI, Inter, sans-serif',
+    'fontSize': '13px',
+    'primaryColor': '#E8F0EB',
+    'primaryTextColor': '#1B2E24',
+    'primaryBorderColor': '#52796F',
+    'lineColor': '#354F52',
+    'secondaryColor': '#F4F8F6',
+    'tertiaryColor': '#DCEAE2',
+    'actorBkg': '#E8F0EB',
+    'actorBorder': '#52796F',
+    'actorTextColor': '#1B2E24',
+    'actorLineColor': '#6B9080',
+    'signalColor': '#2F4858',
+    'signalTextColor': '#1B2E24',
+    'labelBoxBkgColor': '#F4F8F6',
+    'labelBoxBorderColor': '#84A98C',
+    'labelTextColor': '#1B2E24',
+    'loopTextColor': '#1B2E24',
+    'noteBkgColor': '#E8F0EB',
+    'noteBorderColor': '#52796F',
+    'noteTextColor': '#1B2E24',
+    'activationBkgColor': '#D8E8DF',
+    'activationBorderColor': '#52796F',
+    'sequenceNumberColor': '#FFFFFF'
+  },
+  'flowchart': {
+    'nodeSpacing': 36,
+    'rankSpacing': 52,
+    'padding': 16
+  }
+}}%%
 flowchart LR
-    subgraph PowerPlatform["Microsoft Power Platform"]
-        COPILOT["Copilot Studio\nPortfolio Risk Copilot"]
-        CONN["Custom Connector /\nOpenAPI Contract"]
+    subgraph PowerPlatform["Power Platform"]
+        COPILOT["Copilot Studio<br/>Portfolio Risk Copilot"]
+        CONN["Custom Connector<br/>OpenAPI Contract"]
     end
 
-    subgraph Tunnel["Local / Dev Exposure"]
-        DT["Azure Dev Tunnel\n(devtunnel host)"]
+    subgraph Tunnel["Dev Tunnel"]
+        DT["Azure Dev Tunnel<br/>(devtunnel host)"]
     end
 
-    subgraph FastAPI["FastAPI Bridge (src/api_server.py)"]
-        H["GET /health"]
-        AF["POST /api/v1/analyze-filing"]
-        AI["POST /api/v1/assess-issuer"]
-        LOOP["Function-Call Loop\nevaluate_credit_covenants"]
+    subgraph FastAPI["FastAPI Bridge"]
+        H["GET&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<br/>/health"]
+        AF["POST /api/v1/<br/>analyze-filing"]
+        AI["POST /api/v1/<br/>assess-issuer"]
+        LOOP["Function-Call Loop<br/>evaluate_credit_covenants"]
     end
 
-    subgraph FoundrySvc["Azure AI Foundry"]
-        RAG["earnings-risk-analyst-rag"]
-        DIRECT["earnings-risk-analyst"]
+    subgraph FoundrySvc["AI Foundry"]
+        RAG["earnings-risk-<br/>analyst-rag"]
+        DIRECT["earnings-risk-<br/>analyst"]
     end
 
     COPILOT --> CONN --> DT

@@ -7,6 +7,35 @@ End-to-end architectural reference for the **Foundry Earnings Risk Agent** (`Fou
 ## System Architecture
 
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'fontFamily': 'Segoe UI, Inter, sans-serif',
+    'fontSize': '13px',
+    'primaryColor': '#E8F0EB',
+    'primaryTextColor': '#1B2E24',
+    'primaryBorderColor': '#52796F',
+    'lineColor': '#354F52',
+    'secondaryColor': '#F4F8F6',
+    'tertiaryColor': '#DCEAE2',
+    'actorBkg': '#E8F0EB',
+    'actorBorder': '#52796F',
+    'actorTextColor': '#1B2E24',
+    'actorLineColor': '#6B9080',
+    'signalColor': '#2F4858',
+    'signalTextColor': '#1B2E24',
+    'labelBoxBkgColor': '#F4F8F6',
+    'labelBoxBorderColor': '#84A98C',
+    'labelTextColor': '#1B2E24',
+    'loopTextColor': '#1B2E24',
+    'noteBkgColor': '#E8F0EB',
+    'noteBorderColor': '#52796F',
+    'noteTextColor': '#1B2E24',
+    'activationBkgColor': '#D8E8DF',
+    'activationBorderColor': '#52796F',
+    'sequenceNumberColor': '#FFFFFF'
+  }
+}}%%
 flowchart TB
     subgraph Channels["Client & Automation Channels"]
         CS["Copilot Studio - Portfolio Risk Copilot"]
