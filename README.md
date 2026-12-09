@@ -31,6 +31,12 @@ Foundry-Earnings-Risk-Agent/
 │   ├── contoso_q3_2026_filing.md
 │   ├── fabrikam_q3_2026_filing.md
 │   └── northwind_q3_2026_filing.md
+├── diagrams/
+│   ├── solution-architecture.jpeg
+│   ├── ticker-scoped-rag-deterministic-covenant-sequence.jpeg
+│   ├── pydantic-output-covenant-model-and-entity-relationship.jpeg
+│   ├── fastapi-bridge-and-copilot-studio.jpeg
+│   └── evaluation-and-observability.jpeg
 ├── docs/
 │   ├── 01-solution-architecture.md
 │   ├── 02-ticker-scoped-rag-deterministic-covenant-sequence.md
