@@ -97,9 +97,9 @@ Foundry-Earnings-Risk-Agent/
 
    ![FastAPI Bridge and Copilot Studio](diagrams/FastAPI%20Bridge%20and%20Copilot%20Studio.jpeg)
 
-4. **[Runtime Sequence V1](diagrams/Runtime%20Sequence%20V1.jpeg)**
+4. **[Runtime Sequence](diagrams/Runtime%20Sequence%20V1.jpeg)**
 
-   ![Runtime Sequence V1](diagrams/Runtime%20Sequence%20V1.jpeg)
+   ![Runtime Sequence](diagrams/Runtime%20Sequence%20V1.jpeg)
 
 5. **[Evaluation and Observability](diagrams/Evaluation%20and%20Observability.jpeg)**
 
