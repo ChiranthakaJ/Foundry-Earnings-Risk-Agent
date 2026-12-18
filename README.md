@@ -85,25 +85,25 @@ Foundry-Earnings-Risk-Agent/
 
 ## Architecture & Workflow Diagrams
 
-1. **[System Architecture](diagrams/System%20Architecture.jpeg)**
+1. **[Solution Architecture](diagrams/System%20Architecture.jpeg)**
 
-   ![System Architecture](diagrams/System%20Architecture.jpeg)
+   ![Solution Architecture](diagrams/System%20Architecture.jpeg)
 
-2. **[Entity Relationship Diagram](diagrams/Entity%20Relationship%20Diagram.jpeg)**
+2. **[Pydantic Output Covenant Model And Entity Relationship](diagrams/Entity%20Relationship%20Diagram.jpeg)**
 
-   ![Entity Relationship Diagram](diagrams/Entity%20Relationship%20Diagram.jpeg)
+   ![Pydantic Output Covenant Model And Entity Relationship](diagrams/Entity%20Relationship%20Diagram.jpeg)
 
-3. **[FastAPI Bridge and Copilot Studio](diagrams/FastAPI%20Bridge%20and%20Copilot%20Studio.jpeg)**
+3. **[FastAPI  Bridge  And  Copilot  Studio](diagrams/FastAPI%20Bridge%20and%20Copilot%20Studio.jpeg)**
 
-   ![FastAPI Bridge and Copilot Studio](diagrams/FastAPI%20Bridge%20and%20Copilot%20Studio.jpeg)
+   ![FastAPI  Bridge  And  Copilot  Studio](diagrams/FastAPI%20Bridge%20and%20Copilot%20Studio.jpeg)
 
-4. **[Runtime Sequence](diagrams/Runtime%20Sequence%20V1.jpeg)**
+4. **[Ticker Scoped Rag Deterministic Covenant Sequence](diagrams/Runtime%20Sequence%20V1.jpeg)**
 
-   ![Runtime Sequence](diagrams/Runtime%20Sequence%20V1.jpeg)
+   ![Ticker Scoped Rag Deterministic Covenant Sequence](diagrams/Runtime%20Sequence%20V1.jpeg)
 
 5. **[Evaluation and Observability](diagrams/Evaluation%20and%20Observability.jpeg)**
 
-   ![Evaluation and Observability](diagrams/Evaluation%20and%20Observability.jpeg)
+   ![Evaluation And Observability](diagrams/Evaluation%20and%20Observability.jpeg)
 
 
 ---
