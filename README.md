@@ -83,6 +83,31 @@ Foundry-Earnings-Risk-Agent/
 
 ---
 
+## Architecture & Workflow Diagrams
+
+1. **[System Architecture](diagrams/System%20Architecture.jpeg)**
+
+   ![System Architecture](diagrams/System%20Architecture.jpeg)
+
+2. **[Entity Relationship Diagram](diagrams/Entity%20Relationship%20Diagram.jpeg)**
+
+   ![Entity Relationship Diagram](diagrams/Entity%20Relationship%20Diagram.jpeg)
+
+3. **[FastAPI Bridge and Copilot Studio](diagrams/FastAPI%20Bridge%20and%20Copilot%20Studio.jpeg)**
+
+   ![FastAPI Bridge and Copilot Studio](diagrams/FastAPI%20Bridge%20and%20Copilot%20Studio.jpeg)
+
+4. **[Runtime Sequence V1](diagrams/Runtime%20Sequence%20V1.jpeg)**
+
+   ![Runtime Sequence V1](diagrams/Runtime%20Sequence%20V1.jpeg)
+
+5. **[Evaluation and Observability](diagrams/Evaluation%20and%20Observability.jpeg)**
+
+   ![Evaluation and Observability](diagrams/Evaluation%20and%20Observability.jpeg)
+
+
+---
+
 ## Architecture & Documentation Deliverables
 
 1. **[Solution Architecture](./docs/01-solution-architecture.md)** — System architecture diagram, core modules, and cross-issuer grounding strategy.
